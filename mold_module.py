@@ -1,24 +1,25 @@
-"""Generated from mold 1.0.0 for Larkspur Pantry. Do not edit by hand."""
+"""Generated from mold 1.1.0 for Larkspur Pantry. Do not edit by hand."""
 
 from __future__ import annotations
 
 MOLD = {
   "client_name": "Larkspur Pantry",
   "extracted": {
-    "approval_above": 300.0,
+    "approval_above": 20.0,
     "approval_channel": "accounts",
+    "missing_approval_above": 20.0,
     "office_approval_channel": "office-orders",
     "office_customer_prefix": "office-",
     "packing_cutoffs": {
       "after_cutoff": "following_week",
       "cutoffs": {
         "saturday": "thursday 18:00",
-        "thursday": "tuesday 18:00",
+        "thursday": "tuesday 12:00",
         "tuesday": "sunday 18:00"
       },
       "timezone": "Europe/Dublin"
     },
-    "spoiled_action": "store_credit",
+    "spoiled_action": "refund",
     "window_days": 7
   },
   "rules": [
@@ -83,6 +84,12 @@ MOLD = {
       "topic": "approval"
     },
     {
+      "id": "policy-change-1.1.0",
+      "source": "policy:change-order",
+      "statement": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "topic": "change"
+    },
+    {
       "id": "default-idempotency",
       "source": "default",
       "statement": "Every write carries an idempotency key, and a repeat of that key does not pay again.",
@@ -102,7 +109,7 @@ MOLD = {
     }
   ],
   "schema_version": "mold/v1",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
 
 def describe() -> dict:
